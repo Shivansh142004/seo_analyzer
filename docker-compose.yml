@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=False
+      - SECRET_KEY=change-this-secret-key
+      - ALLOWED_HOSTS=*
+    volumes:
+      - sqlite_data:/app/data
+    command: >
+      sh -c "python manage.py migrate &&
+             gunicorn seo_analyzer.wsgi:application --bind 0.0.0.0:8000 --workers 3 --timeout 60"
+
+volumes:
+  sqlite_data:
